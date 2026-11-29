@@ -25,7 +25,11 @@ JPEG and a contact sheet in `assets/`, and a handoff line in JOB.md.
 2. Render exactly as the runbook says (standard quality, temp npm cache). Renders are
    slow: run in the background and wait for it to finish; don't start a second render
    in parallel. If the sandbox blocks a host (browser download, CDN), rerun once with
-   that host allowed.
+   that host allowed. If the renderer can't write its cache/lock folder, use the
+   runbook's writable cache copy (e.g. HYPERFRAMES_CACHE_DIR in a temp folder). If it
+   fails with `listen EPERM 127.0.0.1`, local port binding is off in the sandbox: report
+   BLOCKED ("owner must allow local binding or run the render command themselves") and
+   include the exact command.
 3. Probe: `ffprobe` codec/size/fps/duration. Wrong size/codec or missing audio = FAIL.
 4. Make stills with the runbook's stills script (cover at 0.5s = the hook frame;
    contact sheet 1 frame / 2s).

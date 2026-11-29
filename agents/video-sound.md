@@ -33,8 +33,11 @@ runbook names). Handoff line written in JOB.md.
 4. Dry run first (free): the runbook's tts command with `--dry-run`. Check voice id,
    model and character count look right.
 5. Real run ONCE (spends credits). Use the voice id from JOB.md.
-   - Key missing from the environment → stop, report BLOCKED ("API key not exported").
-     Never search the machine for keys.
+   - First run the script's free key check (`--check-key`). The key can come from the
+     environment OR the private key file the runbook names. Neither → BLOCKED ("no
+     ElevenLabs key"). Never search the machine for keys, never print a key.
+   - A voice MCP connector is not a substitute unless it returns a local audio file and
+     word timings.
    - "voice not found" for a library voice → BLOCKED ("owner must add the voice to
      their ElevenLabs voices").
    - Network blocked by the sandbox → retry once with the API host allowed.
