@@ -1,0 +1,27 @@
+name: 💡 Suggestion / feedback
+description: Not a bug — an idea, a confusing screen, or "it would be nice if…"
+title: "[Suggestion]: "
+labels: ["feedback"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's your idea or feedback?
+      description: Describe it in your own words. Mention the page it's about.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      placeholder: "e.g. I have to click 5 times to do something I do 20 times a day."
+    validations:
+      required: false
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot (optional)
+    validations:
+      required: false

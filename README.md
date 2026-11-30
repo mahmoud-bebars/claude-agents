@@ -15,6 +15,8 @@ sync them like any other code.
 .
 ├── agents/              # one .md file per agent
 │   └── e2e-tester.md
+├── skills/              # playbooks agents load (SKILL.md + templates)
+│   └── issue-workflow/
 ├── install.sh           # links agents into ~/.claude/agents on this device
 ├── templates/
 │   └── agent-template.md  # starting point for new agents
@@ -86,6 +88,33 @@ motion (Hyperframes scenes), monitor (sync + check gate), render, QA/compliance,
 publisher (studio MCP → Instagram/Facebook, posts stay pending for the owner),
 archivist and analyst. Your main session acts as the Director. Roles, install,
 requirements and the Director starter prompt: [`teams/video-production/README.md`](teams/video-production/README.md).
+
+### `issue-manager` (+ `issue-workflow` skill)
+
+Sets up and runs a tester-issue system on any GitHub project. Setup: issue forms
+(bug report, suggestion), an auto-assign workflow, a tester guide and labels.
+Running: reads the latest tester comment, letters the items, reproduces on a real
+database, plans, stops at approval gates (schema, locked files, data rewrites,
+money), implements, tests, and writes the plain-language comment back. It does not
+deploy, merge or close issues.
+
+The playbook and the generic templates live in
+[`skills/issue-workflow/`](skills/issue-workflow/SKILL.md). Link the skill next to
+the agent:
+
+```bash
+mkdir -p ~/.claude/skills
+ln -s "$(pwd)/skills/issue-workflow" ~/.claude/skills/issue-workflow
+```
+
+Usage:
+
+```
+Use the issue-manager agent to set up the issue system on this repo.
+Use the issue-manager agent to work issue #12 and check the latest comment.
+```
+
+---
 
 ### `e2e-tester`
 

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 How to report a bug (read first)
+    url: https://github.com/{{OWNER}}/{{REPO}}/blob/main/docs/BUG_REPORTING_GUIDE.md
+    about: A 5-minute guide to writing a report we can fix fast.
