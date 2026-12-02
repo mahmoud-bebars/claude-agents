@@ -15,6 +15,7 @@ so the same team works for any project that has one.
 | Director (your main session, prompt below) | picks jobs, starts agents, routes fixes, reports | — |
 | `video-producer` | reads the brief + runbook, pre-flight checks, writes `JOB.md` | READY / BLOCKED |
 | `video-sound` | ElevenLabs voice, caption timings, audio assets | narration.mp3, captions.json |
+| `video-footage` (optional) | Higgsfield AI clips: consistent character, stills, silent image-to-video, inside a credit cap | footage/manifest.json, or SKIPPED |
 | `video-motion` | motion-graphics scenes timed to the captions | build script |
 | `video-monitor` | joins motion + voice, sync checks, `hyperframes check` gate | READY / BOUNCE |
 | `video-render` | final MP4, cover frame, contact sheet | render + stills |
@@ -26,18 +27,44 @@ so the same team works for any project that has one.
 Everything passes through one file per video, `<project folder>/JOB.md`: each agent
 appends `| time | role | status | note |` to its handoff log. That makes runs resumable.
 
+## Optional footage (Higgsfield)
+
+Story videos can open on real-looking scenes (a person, a place, an emotion) instead of
+motion graphics. That step is `video-footage`, and it is optional at three levels:
+
+1. **No footage in the brief** → the producer writes no `Footage` section, and the step
+   doesn't run.
+2. **No Higgsfield connector on this device** (or only the catalog-only one, which can't
+   generate) → `footage | SKIPPED`, and motion builds each beat's fallback scene.
+3. **Quote over the job's credit cap or the balance** → `footage | SKIPPED` (all or
+   nothing).
+
+A skip never blocks a video. When footage does ship, the rules are: voice stays from
+ElevenLabs (clips are muted), the real app is shown from recordings and never generated,
+characters are fictional and never presented as customers, logos are blurred, and an
+AI-generated disclosure line goes on the end card and in both captions. The method
+(character sheet → stills → review → clips, quote first, poll, normalise, manifest) lives
+in [`skills/higgsfield-footage/SKILL.md`](../../skills/higgsfield-footage/SKILL.md).
+
+Connect Higgsfield as a custom MCP connector with generation tools (`generate_video`,
+`estimate_video_cost`, `jobs_wait`, `balance`). `video-footage` has no `tools:` list on
+purpose: the tool names carry a per-install prefix, so it inherits the session's tools
+and finds them by suffix.
+
 ## Install
 
 ```bash
 # user scope (all projects on this device)
 mkdir -p ~/.claude/agents && cp agents/video-*.md ~/.claude/agents/
+mkdir -p ~/.claude/skills && ln -s "$(pwd)/skills/higgsfield-footage" ~/.claude/skills/higgsfield-footage  # optional
 # or project scope
 mkdir -p .claude/agents && cp ~/claude-agents/agents/video-*.md .claude/agents/
 ```
 
 Requires on the device: `ffmpeg`/`ffprobe`, Node (for `npx hyperframes`), Python 3,
 an exported `ELEVENLABS_API_KEY`, and the studio MCP server (tools `mcp__studio__*`)
-for the publisher and analyst.
+for the publisher and analyst. Optional: a Higgsfield MCP connector with generation
+tools, for `video-footage`.
 
 The project must provide: a runbook (rules, build/voice/render/stills commands, banned
 claims), one brief per video (approved narration, beats, allowed UI labels, captions,
@@ -63,8 +90,12 @@ Sources of truth: runbook <RUNBOOK PATH>; calendar <PLAN PATH>; briefs <BRIEFS G
 project folders <PROJECTS DIR>. Each job's state is <project folder>/JOB.md; re-read it
 before every decision.
 
-Order per video: video-producer → video-sound → video-motion → video-monitor →
-video-render → video-qa → video-publisher → video-archivist (video-analyst on request).
+Order per video: video-producer → video-sound → [video-footage, only if JOB.md has a
+Footage section] → video-motion → video-monitor → video-render → video-qa →
+video-publisher → video-archivist (video-analyst on request). Footage is optional:
+`footage | SKIPPED` is normal, so go on to motion (it builds the fallback scenes). Never
+treat a footage skip as BLOCKED, and never skip footage just to save time when it's
+connected and within the cap.
 Give each agent the absolute JOB.md path and a one-line goal. Agents run in the
 background: wait for each notification, never guess a result.
 
@@ -72,7 +103,8 @@ Pipelining: one video at a time from motion to archivist; while video N is in
 monitor/render/qa you may run producer + sound for N+1. Never two renders at once.
 
 Routing: qa FAIL → the named role, then monitor → render → qa (max 2 loops, then stop
-that video). monitor BOUNCE → named role → monitor. BLOCKED → stop that video, report
+that video). A `qa FAIL footage` that can't be fixed inside the cap → tell motion to use
+that shot's fallback scene. monitor BOUNCE → named role → monitor. BLOCKED → stop that video, report
 what the owner must do.
 
 Owner rules: <APPROVAL POLICY, e.g. "no approval stops; narrations approved; push posts
@@ -80,6 +112,6 @@ as pending, the owner approves in the studio">. Hard stops: missing API key, voi
 in the account, an account with auto_approve on, repeated QA failure. Never deploy,
 never put secrets in files, one TTS call per video unless QA routes an audio fix.
 
-End with a table: video · status · IG id + time · FB id + time · fallbacks used ·
-owner to-dos; then the one next action.
+End with a table: video · status · IG id + time · FB id + time · footage (used / skipped
++ credits) · fallbacks used · owner to-dos; then the one next action.
 ```

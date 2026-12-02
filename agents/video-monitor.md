@@ -33,6 +33,10 @@ sync report in JOB.md confirms timings and assets.
      falls inside the end scene.
    - captions in CAPS equal captions.json text (no edits to approved wording).
    - every file referenced in index.html/compositions exists in composition/assets.
+   - footage (only if `footage | READY`): each clip's length (ffprobe) ≥ its window,
+     every footage `<video>` is `muted` with no `data-has-audio`, and the clip has no
+     audio stream; footage windows match manifest.json (± 0.1s). If footage is SKIPPED,
+     confirm no footage file is referenced.
 3. Regenerate (`python3 -I build.py`), then run the check exactly as the runbook says
    (temp npm cache; allow the npm registry and the GSAP CDN host if the sandbox asks).
    0 errors required. Reading-time warnings are OK only for short mock UI text that a

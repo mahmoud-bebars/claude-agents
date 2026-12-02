@@ -16,7 +16,8 @@ sync them like any other code.
 ├── agents/              # one .md file per agent
 │   └── e2e-tester.md
 ├── skills/              # playbooks agents load (SKILL.md + templates)
-│   └── issue-workflow/
+│   ├── issue-workflow/
+│   └── higgsfield-footage/
 ├── install.sh           # links agents into ~/.claude/agents on this device
 ├── templates/
 │   └── agent-template.md  # starting point for new agents
@@ -81,9 +82,10 @@ Verify any device with `claude mcp list` or `/mcp` inside a session.
 
 ## Agents in this repo
 
-### Video production team (`video-*`, 9 agents)
+### Video production team (`video-*`, 10 agents, + `higgsfield-footage` skill)
 
 A crew of subagents for planned short-video series: producer, sound (ElevenLabs),
+footage (OPTIONAL: Higgsfield AI clips, skipped cleanly when not connected),
 motion (Hyperframes scenes), monitor (sync + check gate), render, QA/compliance,
 publisher (studio MCP → Instagram/Facebook, posts stay pending for the owner),
 archivist and analyst. Your main session acts as the Director. Roles, install,

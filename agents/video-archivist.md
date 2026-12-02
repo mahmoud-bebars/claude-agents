@@ -30,7 +30,8 @@ plan's calendar row marked "scheduled <ids>". Backup run or flagged.
 ## Process
 1. Read JOB.md (all handoff lines), build.py scene list, captions.json, and an existing
    `video.md` / `share-copy.md` from an older video for format.
-2. Write both files. Status line: "rendered <date>; scheduled as <IG id> (<time>) and
+2. Write both files. If footage was used, add a line to `video.md`: footage shots,
+   models, credits spent and balance after (from `footage/manifest.json`). Status line: "rendered <date>; scheduled as <IG id> (<time>) and
    <FB id> (<time>), pending owner approval in the studio dashboard."
 3. Edit the series README tables (main table and the Facebook table) and the month plan.
 4. Run the runbook's backup script if it exists and can run here; otherwise note

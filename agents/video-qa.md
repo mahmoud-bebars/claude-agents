@@ -35,6 +35,12 @@ A verdict line in JOB.md: `qa | PASS` or `qa | FAIL | <role>: <exact fix>`.
 3. Required: lawyer line in narration AND caption; both disclaimers in caption and end
    card; CTA matches JOB.md; FB caption has no "link in bio" phrase.
 4. Duration 25–45s; audio present (probe).
+4b. Footage (only if JOB.md shows `footage | READY`): no logos or brand marks, no
+    readable fake text or fake app screens in the footage frames, the same character
+    in every shot, the owner's or anyone's real personal data blurred in UI shots, and
+    the AI-generated disclosure line present on the end card AND in both captions.
+    Missing disclosure → FAIL (end card → motion, caption → publisher); a logo or
+    artefact in a clip → FAIL footage: <shot id + what>.
 5. Write the verdict. Route fixes: visual/layout → motion; timing → monitor;
-   audio → sound; caption text → publisher (caption only, never the approved narration).
+   audio → sound; footage clip → footage; caption text → publisher (caption only, never the approved narration).
 Never fix things yourself and never publish.

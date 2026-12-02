@@ -49,6 +49,12 @@ brief has a recorded result (PASS / FALLBACK USED / BLOCKED + reason).
    - Allowed real UI labels; forbidden words/claims (copy from runbook + brief).
    - End card: CTA pill text, disclaimer lines.
    - Captions: IG caption and FB caption, verbatim.
+   - Footage (OPTIONAL, only when the brief has a footage shot list): one row per shot
+     (id, caption words it covers, what we see, model tier hero/simple, fallback scene
+     for motion graphics), the character + wardrobe line, the credit cap (from the
+     brief, else the runbook's default), and the AI-disclosure line for the end card and
+     both captions. Every footage shot MUST have a fallback, so the video still works
+     when video-footage is SKIPPED. No footage list in the brief → leave this section out.
    - Pre-flight results.
    - Handoff log: an empty table `| time | role | status | note |` that every agent appends to.
 4. Append your line to the handoff log: `producer | READY` or `producer | BLOCKED | why`.

@@ -39,6 +39,12 @@ constants filled, and `python3 -I build.py` runs without errors.
    accent, shields, checks, doc icons). Keep key UI above the caption band. Arabic is
    RTL. Text on screen = only what JOB.md allows (real UI labels as given; everything
    else illustrative). End card per JOB.md (CTA pill, countries line, both disclaimers).
+   **Footage (optional).** If JOB.md shows `footage | READY`, read
+   `footage/manifest.json`: each shot becomes a root-level `<video class="clip" muted>`
+   at its window (copy the clip into the composition assets), with a bottom gradient so
+   captions stay readable and any overlay the JOB lists (e.g. a chat bubble) as a scene
+   above it. Never unmute footage. If footage is `SKIPPED` or missing, build each
+   footage beat as its fallback scene from JOB.md. Either path must tile the timeline.
 5. SFX list: a soft card sound per entering card, clicks for taps/typing, 8–14 total.
 6. Run `python3 -I build.py`. Fix errors until it prints the scene list.
 7. Append to JOB.md: `motion | READY | scenes: <ids>, TOTAL <s>`.
